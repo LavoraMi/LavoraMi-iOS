@@ -1481,7 +1481,6 @@ struct STAVStationsDB {
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37886, longitude: 9.02844), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.3793, longitude: 9.02844), branch: "Main"),
         .init(name: "Vigano", coordinate: .init(latitude: 45.37938, longitude: 9.02843), branch: "Main - Ritorno"),
-        .init(name: "Vigano", coordinate: .init(latitude: 45.37993, longitude: 9.02836), branch: "Ritorno"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.3811, longitude: 9.02824), branch: "Main - Ritorno"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.38143, longitude: 9.02817), branch: "Main - Ritorno"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.38671, longitude: 9.02767), branch: "Main - Ritorno"),
