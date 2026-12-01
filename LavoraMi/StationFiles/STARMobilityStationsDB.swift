@@ -3486,8 +3486,6 @@ struct STARMobilityStationsDB {
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37217, longitude: 9.13862), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37225, longitude: 9.13861), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.3724, longitude: 9.13864), branch: "Main"),
-        .init(name: "ROZZANO-Bissone", coordinate: .init(latitude: 45.37499, longitude: 9.14011), branch: "Main"),
-        .init(name: "ROZZANO-Bissone", coordinate: .init(latitude: 45.37558, longitude: 9.14045), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37846, longitude: 9.14212), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37874, longitude: 9.14228), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.37882, longitude: 9.14234), branch: "Main"),
