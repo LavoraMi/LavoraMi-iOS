@@ -34,7 +34,7 @@ struct SettingsView: View{
     @State private var showErrorDBSavePopUp = false
     @State private var showInfoMapDeviations: Bool = false
     @State private var showWrapped: Bool = false
-    @AppStorage("hasOpenedWrapped") private var hasOpenedWrapped: Bool = false
+    
     @StateObject var viewModel: WorkViewModel
     @StateObject var authManager = AuthManager()
     
@@ -53,6 +53,8 @@ struct SettingsView: View{
     @AppStorage("showRecentSearches") var showRecentSearches: Bool = true
     @AppStorage("recentlySearchedLinesData") private var recentlySearchedLinesData: Data = Data()
     @AppStorage("linesSelected") private var linesSelected: [String] = []
+    @AppStorage("hasOpenedWrapped") private var hasOpenedWrapped: Bool = false
+    
     @Environment(\.dismiss) var dismiss
     @Environment(\.openURL) private var openURLAction
     @Environment(\.colorScheme) var colorScheme
@@ -134,455 +136,9 @@ struct SettingsView: View{
                         .listRowInsets(EdgeInsets())
                     }
                 }
-                Section(content: {
-                    DisclosureGroup(isExpanded: $expandedTrenord){
-                        HStack{
-                            Label {
-                                Text("Linee Suburbane")
-                            } icon: {
-                                Image("sLinesIcon")
-                                    .renderingMode(.template)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
-                                    .foregroundStyle(Color("TextColor"))
-                                    .tint(Color("TextColor"))
-                            }
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                
-                                if linesFavorites.contains("S") {
-                                    linesFavorites.removeAll { $0 == "S" }
-                                } else {
-                                    linesFavorites.append("S")
-                                }
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("S") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("S") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        HStack{
-                            Label {
-                                Text("Linee Regionali")
-                            } icon: {
-                                Image("rLinesIcon")
-                                    .renderingMode(.template)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
-                                    .foregroundStyle(Color("TextColor"))
-                                    .tint(Color("TextColor"))
-                            }
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                if linesFavorites.contains("R") {
-                                    linesFavorites.removeAll { $0 == "R" }
-                                } else {
-                                    linesFavorites.append("R")
-                                }
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("R") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("R") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        HStack{
-                            Label {
-                                Text("Linee Regio Express")
-                            } icon: {
-                                Image("reLinesIcon")
-                                    .renderingMode(.template)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
-                                    .foregroundStyle(Color("TextColor"))
-                                    .tint(Color("TextColor"))
-                            }
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                if linesFavorites.contains("RE") {
-                                    linesFavorites.removeAll { $0 == "RE" }
-                                } else {
-                                    linesFavorites.append("RE")
-                                }
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("RE") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("RE") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                    }
-                    label: {
-                        Label("Linee Trenord", systemImage: "train.side.front.car")
-                    }
-                    .onChange(of: expandedTrenord) {
-                        if(feedbacksEnabled){
-                            HapticManager.shared.trigger()
-                        }
-                    }
-                    DisclosureGroup(isExpanded: $expandedATM){
-                        HStack{
-                            Label("Linee Metropolitane", systemImage: "tram.fill.tunnel")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                if linesFavorites.contains("Metro") {
-                                    linesFavorites.removeAll { $0 == "Metro" }
-                                } else {
-                                    linesFavorites.append("Metro")
-                                }
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("Metro") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("Metro") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        HStack{
-                            Label("Linee Tram", systemImage: "tram.fill")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                if linesFavorites.contains("Tram") {
-                                    linesFavorites.removeAll { $0 == "Tram" }
-                                } else {
-                                    linesFavorites.append("Tram")
-                                }
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("Tram") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("Tram") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                        HStack{
-                            Label("Linee Bus", systemImage: "bus.fill")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Button(action: {
-                                if(feedbacksEnabled){
-                                    HapticManager.shared.trigger()
-                                }
-                                
-                                if linesFavorites.contains("Bus") {
-                                    linesFavorites.removeAll { $0 == "Bus" }
-                                } else {
-                                    linesFavorites.append("Bus")
-                                }
-                                
-                                NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                                
-                                Task {
-                                    let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                    
-                                    if(preferences.enable_favorites) {
-                                        let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                        showErrorDBSavePopUp = !res
-                                    }
-                                }
-                            }) {
-                                Image(systemName: linesFavorites.contains("Bus") ? "star.fill" : "star")
-                                    .font(.title3)
-                                    .foregroundColor(linesFavorites.contains("Bus") ? .orange : .gray)
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                    }
-                    label: {
-                        Label("Linee ATM", systemImage: "tram.fill")
-                    }
-                    .onChange(of: expandedATM) {
-                        if(feedbacksEnabled){
-                            HapticManager.shared.trigger()
-                        }
-                    }
-                    HStack{
-                        Label("Linee TILO", systemImage: "train.side.front.car")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("Tilo") {
-                                linesFavorites.removeAll { $0 == "Tilo" }
-                            } else {
-                                linesFavorites.append("Tilo")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("Tilo") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("Tilo") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee Movibus", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("z6") {
-                                linesFavorites.removeAll { $0 == "z6" }
-                            } else {
-                                linesFavorites.append("z6")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("z6") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("z6") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee NET", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("z3") {
-                                linesFavorites.removeAll { $0 == "z3" }
-                            } else {
-                                linesFavorites.append("z3")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("z3") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("z3") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee STAV", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("z55") {
-                                linesFavorites.removeAll { $0 == "z55" }
-                            } else {
-                                linesFavorites.append("z55")
-                            }
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("z55") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("z55") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee STAR", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("z50") {
-                                linesFavorites.removeAll { $0 == "z50" }
-                            } else {
-                                linesFavorites.append("z50")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("z50") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("z50") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee Autoguidovie", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("Autoguidovie") {
-                                linesFavorites.removeAll { $0 == "Autoguidovie" }
-                            } else {
-                                linesFavorites.append("Autoguidovie")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("Autoguidovie") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("Autoguidovie") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    HStack{
-                        Label("Linee AirPullman", systemImage: "bus.fill")
-                        Spacer()
-                        Button(action: {
-                            if(feedbacksEnabled){
-                                HapticManager.shared.trigger()
-                            }
-                            
-                            if linesFavorites.contains("z1") {
-                                linesFavorites.removeAll { $0 == "z1" }
-                            }
-                            else {
-                                linesFavorites.append("z1")
-                            }
-                            NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
-                            
-                            Task {
-                                let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
-                                
-                                if(preferences.enable_favorites) {
-                                    let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
-                                    showErrorDBSavePopUp = !res
-                                }
-                            }
-                        }) {
-                            Image(systemName: linesFavorites.contains("z1") ? "star.fill" : "star")
-                                .font(.title3)
-                                .foregroundColor(linesFavorites.contains("z1") ? .orange : .gray)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                }, header: {
-                    FavoritesHeader()
-                })
+                
+                favoritesSection
+                
                 Section("Generali"){
                     NavigationLink(destination: NotificationsView(viewModel: viewModel)){
                         Label("Notifiche", systemImage: "bell.fill")
@@ -776,5 +332,416 @@ struct SettingsView: View{
                 WrappedView()
             }
         }
+    }
+    
+    func toggleFavorite(lineCode: String) {
+        if linesFavorites.contains(lineCode) {
+            linesFavorites.removeAll { $0 == lineCode }
+        }
+        else {
+            linesFavorites.append(lineCode)
+        }
+    }
+}
+
+extension SettingsView {
+    @ViewBuilder
+    private var favoritesSection: some View {
+        Section(content: {
+            DisclosureGroup(isExpanded: $expandedTrenord){
+                HStack{
+                    Label {
+                        Text("Linee Suburbane")
+                    } icon: {
+                        Image("sLinesIcon")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 30, height: 30)
+                            .foregroundStyle(Color("TextColor"))
+                            .tint(Color("TextColor"))
+                    }
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        
+                        toggleFavorite(lineCode: "S")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("S") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("S") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                HStack{
+                    Label {
+                        Text("Linee Regionali")
+                    } icon: {
+                        Image("rLinesIcon")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 30, height: 30)
+                            .foregroundStyle(Color("TextColor"))
+                            .tint(Color("TextColor"))
+                    }
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        toggleFavorite(lineCode: "R")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("R") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("R") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                HStack{
+                    Label {
+                        Text("Linee Regio Express")
+                    } icon: {
+                        Image("reLinesIcon")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 30, height: 30)
+                            .foregroundStyle(Color("TextColor"))
+                            .tint(Color("TextColor"))
+                    }
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        toggleFavorite(lineCode: "RE")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("RE") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("RE") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+            label: {
+                Label("Linee Trenord", systemImage: "train.side.front.car")
+            }
+            .onChange(of: expandedTrenord) {
+                if(feedbacksEnabled){
+                    HapticManager.shared.trigger()
+                }
+            }
+            DisclosureGroup(isExpanded: $expandedATM){
+                HStack{
+                    Label("Linee Metropolitane", systemImage: "tram.fill.tunnel")
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        toggleFavorite(lineCode: "Metro")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("Metro") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("Metro") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                HStack{
+                    Label("Linee Tram", systemImage: "tram.fill")
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        toggleFavorite(lineCode: "Tram")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("Tram") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("Tram") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                HStack{
+                    Label("Linee Bus", systemImage: "bus.fill")
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Button(action: {
+                        if(feedbacksEnabled){
+                            HapticManager.shared.trigger()
+                        }
+                        
+                        toggleFavorite(lineCode: "Bus")
+                        NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                        
+                        Task {
+                            let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                            
+                            if(preferences.enable_favorites) {
+                                let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                                showErrorDBSavePopUp = !res
+                            }
+                        }
+                    }) {
+                        Image(systemName: linesFavorites.contains("Bus") ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundColor(linesFavorites.contains("Bus") ? .orange : .gray)
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+            label: {
+                Label("Linee ATM", systemImage: "tram.fill")
+            }
+            .onChange(of: expandedATM) {
+                if(feedbacksEnabled){
+                    HapticManager.shared.trigger()
+                }
+            }
+            HStack{
+                Label("Linee TILO", systemImage: "train.side.front.car")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "Tilo")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("Tilo") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("Tilo") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee Movibus", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "z6")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("z6") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("z6") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee NET", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "z3")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("z3") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("z3") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee STAV", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "z55")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("z55") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("z55") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee STAR", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "z50")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("z50") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("z50") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee Autoguidovie", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "Autoguidovie")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("Autoguidovie") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("Autoguidovie") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+            HStack{
+                Label("Linee AirPullman", systemImage: "bus.fill")
+                Spacer()
+                Button(action: {
+                    if(feedbacksEnabled){
+                        HapticManager.shared.trigger()
+                    }
+                    
+                    toggleFavorite(lineCode: "z1")
+                    NotificationManager.shared.syncNotifications(for: viewModel.items, favorites: linesFavorites)
+                    
+                    Task {
+                        let preferences: UserPreferencesDatas = await authManager.fetchUserPreferences()
+                        
+                        if(preferences.enable_favorites) {
+                            let res = await authManager.saveDatasToDb(favorites: linesFavorites, yourLines: linesSelected)
+                            showErrorDBSavePopUp = !res
+                        }
+                    }
+                }) {
+                    Image(systemName: linesFavorites.contains("z1") ? "star.fill" : "star")
+                        .font(.title3)
+                        .foregroundColor(linesFavorites.contains("z1") ? .orange : .gray)
+                }
+                .buttonStyle(.borderless)
+            }
+        }, header: {
+            FavoritesHeader()
+        })
     }
 }
