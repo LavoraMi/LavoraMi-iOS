@@ -28,9 +28,9 @@ struct InterchangesDB {
         .init(name: "San Babila", lines: ["M1", "NM1", "M4", "NM4", "NM3", "61", "84"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 6),
         .init(name: "Duomo", lines: ["M1", "NM1", "M3", "NM3", "2", "3", "12", "14", "15", "16", "19", "60", "61", "N15", "N24", "N27"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 5),
         .init(name: "Cordusio", lines: ["M1", "NM1", "1", "2", "12", "14", "16", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 4),
-        .init(name: "Cairoli", lines: ["M1", "NM1", "NM2", "1", "2", "4", "50", "96", "97"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 3),
-        .init(name: "Cadorna FN", lines: ["M1", "NM1", "M2", "NM2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
-        .init(name: "Conciliazione", lines: ["M1", "NM1", "2", "10", "67", "68", "N26"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 1),
+        .init(name: "Cairoli", lines: ["M1", "NM1", "NM2", "1", "4", "50", "96", "97"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 3),
+        .init(name: "Cadorna FN", lines: ["M1", "NM1", "M2", "NM2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
+        .init(name: "Conciliazione", lines: ["M1", "NM1", "10", "67", "68", "N26"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 1),
         .init(name: "Pagano", lines: ["M1", "NM1", "67", "85"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 0),
 
         .init(name: "Buonarroti", lines: ["M1", "NM1"], typeOfInterchange: "tram.fill.tunnel", branch: "Rho Fiera-Milano", lineOrder: 10),
@@ -82,7 +82,7 @@ struct InterchangesDB {
         .init(name: "Garibaldi FS M2 M5", lines: ["M2", "NM2", "M5", "S1", "S2", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "AV", "R6", "R13", "R14", "R21", "R23", "R34", "RE2", "RE5", "RE6", "MXP1", "10", "33", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 10),
         .init(name: "Moscova", lines: ["M2", "43", "84"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 11),
         .init(name: "Lanza", lines: ["M2", "NM2", "2", "4", "12", "14", "57", "97"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 12),
-        .init(name: "Cadorna FN", lines: ["M2", "NM2", "M1", "NM1", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 13),
+        .init(name: "Cadorna FN", lines: ["M2", "NM2", "M1", "NM1", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 13),
         .init(name: "San Ambrogio", lines: ["M2", "NM2", "M4", "NM4", "50", "96", "97"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
         .init(name: "San Agostino", lines: ["M2", "NM2", "NM4"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 15),
         .init(name: "Porta Genova", lines: ["M2", "NM2", "2", "3", "9", "10", "74", "N25", "N26"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 16),
@@ -99,7 +99,7 @@ struct InterchangesDB {
         .init(name: "Affori FN", lines: ["M3", "NM3", "S2", "S4", "R16", "35", "40", "41", "52", "70"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
         .init(name: "Affori Centro", lines: ["M3", "NM3", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 2),
         .init(name: "Dergano", lines: ["M3", "NM3", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 3),
-        .init(name: "Maciachini", lines: ["M3", "NM3", "2", "4", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 4),
+        .init(name: "Maciachini", lines: ["M3", "NM3", "4", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 4),
         .init(name: "Zara", lines: ["M3", "NM3", "M5", "7", "31", "51", "60", "82", "90", "91", "92", "166"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 5),
         .init(name: "Sondrio", lines: ["M3", "NM3", "43", "81", "90", "91", "92"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 6),
         .init(name: "Centrale FS", lines: ["M3", "NM3", "M2", "NM2", "AV", "R4", "RE2", "RE4", "RE6", "RE8", "RE11", "RE13", "MXP1", "RE80", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 7),
@@ -131,7 +131,7 @@ struct InterchangesDB {
         .init(name: "Vetra", lines: ["M4", "NM4", "3", "96", "97"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 10),
         .init(name: "De Amicis", lines: ["M4", "NM4", "NM2", "2", "14", "96", "97"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 11),
         .init(name: "San Ambrogio", lines: ["M4", "NM4", "M2", "NM2", "50", "96", "97"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
-        .init(name: "Coni Zugna", lines: ["M4", "NM4", "2", "10", "58"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
+        .init(name: "Coni Zugna", lines: ["M4", "NM4", "10", "58"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
         .init(name: "California", lines: ["M4", "NM4", "58", "68"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
         .init(name: "Bolivar", lines: ["M4", "NM4", "58", "85", "90", "91"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 15),
         .init(name: "Tolstoj", lines: ["M4", "NM4", "58"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 16),
@@ -230,7 +230,7 @@ struct InterchangesDB {
         .init(name: "Milano Quarto Oggiaro", lines: ["S3", "S1", "40"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 9),
         .init(name: "Milano Bovisa", lines: ["S3", "S1", "S2", "S4", "S12", "S13", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 10),
         .init(name: "Milano Domodossola", lines: ["S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 11),
-        .init(name: "Milano Cadorna", lines: ["S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
+        .init(name: "Milano Cadorna", lines: ["S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
 
         /// Suburbano S4
         .init(name: "Camnago - Lentate", lines: ["S4", "S11", "z150", "z160", "z166"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -245,7 +245,7 @@ struct InterchangesDB {
         .init(name: "Milano Affori", lines: ["S4", "S2", "R16", "M3", "NM3", "35", "40", "41", "52", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 10),
         .init(name: "Milano Bovisa", lines: ["S4", "S1", "S2", "S3", "S12", "S13", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 11),
         .init(name: "Milano Domodossola", lines: ["S4", "S3", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
-        .init(name: "Milano Cadorna", lines: ["S4", "S3", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
+        .init(name: "Milano Cadorna", lines: ["S4", "S3", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
 
         /// Suburbano S5
         .init(name: "Varese", lines: ["S5", "S40", "S50", "RE5"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -466,7 +466,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["MXP2", "S1", "S3", "S9", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 3),
         .init(name: "Milano Bovisa", lines: ["MXP2", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 4),
         .init(name: "Milano Domodossola", lines: ["MXP2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 5),
-        .init(name: "Milano Cadorna", lines: ["MXP2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 6),
+        .init(name: "Milano Cadorna", lines: ["MXP2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 6),
     ]
 
     static let tiloInterchanges: [InterchangeInfo] = [
@@ -829,7 +829,7 @@ struct InterchangesDB {
         .init(name: "Milano Affori", lines: ["R16", "S2", "S4", "M3", "NM3", "35", "40", "41", "52", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 15),
         .init(name: "Milano Bovisa", lines: ["R16", "S2", "S1", "S3", "S4", "S12", "S13", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 16),
         .init(name: "Milano Domodossola", lines: ["R16", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 17),
-        .init(name: "Milano Cadorna", lines: ["R16", "S3", "S4", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 18),
+        .init(name: "Milano Cadorna", lines: ["R16", "S3", "S4", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 18),
 
         /// Regionale R17
         .init(name: "Como Lago", lines: ["R17", "RE7"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -846,7 +846,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["R17", "S1", "S3", "S9", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 11),
         .init(name: "Milano Bovisa", lines: ["R17", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 12),
         .init(name: "Milano Domodossola", lines: ["R17", "S3", "S4", "R16", "R22", "R27", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
-        .init(name: "Milano Cadorna", lines: ["R17", "S3", "S4", "R16", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
+        .init(name: "Milano Cadorna", lines: ["R17", "S3", "S4", "R16", "R22", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
 
         /// Regionale R18
         .init(name: "Como San Giovanni", lines: ["R18", "S10", "S11", "S40", "RE80"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -907,7 +907,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["R22", "S1", "S3", "S9", "R17", "R27", "RE1", "RE7", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 19),
         .init(name: "Milano Bovisa", lines: ["R22", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R27", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 20),
         .init(name: "Milano Domodossola", lines: ["R22", "S3", "S4", "R16", "R17", "R27", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 21),
-        .init(name: "Milano Cadorna", lines: ["R22", "S3", "S4", "R16", "R17", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 22),
+        .init(name: "Milano Cadorna", lines: ["R22", "S3", "S4", "R16", "R17", "R27", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 22),
 
         /// Regionale R23
         .init(name: "Domodossola", lines: ["R23", "RE4"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -961,7 +961,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["R27", "S1", "S3", "S9", "R17", "R22", "RE1", "RE7", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 9),
         .init(name: "Milano Bovisa", lines: ["R27", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R22", "RE1", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 10),
         .init(name: "Milano Domodossola", lines: ["R27", "S3", "S4", "R16", "R17", "R22", "RE1", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 11),
-        .init(name: "Milano Cadorna", lines: ["R27", "S3", "S4", "R16", "R17", "R22", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
+        .init(name: "Milano Cadorna", lines: ["R27", "S3", "S4", "R16", "R17", "R22", "RE1", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 12),
 
         /// Regionale R31
         .init(name: "Milano Rogoredo", lines: ["R31", "S1", "S2", "S9", "S12", "S13", "S19", "R34", "R38", "RE8", "RE11", "RE13", "M3", "NM3", "77", "88", "95", "140"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -1115,7 +1115,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["RE1", "S1", "S3", "S9", "R17", "R22", "R27", "RE7", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 11),
         .init(name: "Milano Bovisa", lines: ["RE1", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R22", "R27", "RE7", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 12),
         .init(name: "Milano Domodossola", lines: ["RE1", "S3", "S4", "R16", "R17", "R22", "R27", "RE7", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 13),
-        .init(name: "Milano Cadorna", lines: ["RE1", "S3", "S4", "R16", "R17", "R22", "R27", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
+        .init(name: "Milano Cadorna", lines: ["RE1", "S3", "S4", "R16", "R17", "R22", "R27", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
 
         /// RegioExpress RE2
         .init(name: "Milano Centrale", lines: ["RE2", "AV", "R4", "RE4", "RE6", "RE8", "RE11", "RE13", "RE80", "MXP1", "M3", "NM3", "M2", "NM2", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Milano Centrale", lineOrder: 0),
@@ -1190,7 +1190,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["RE7", "S1", "S3", "S9", "R17", "R22", "R27", "RE1", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 5),
         .init(name: "Milano Bovisa", lines: ["RE7", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R22", "R27", "RE1", "MXP1", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 6),
         .init(name: "Milano Domodossola", lines: ["RE7", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "MXP2", "M5", "1", "19"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 7),
-        .init(name: "Milano Cadorna", lines: ["RE7", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "MXP2", "M1", "NM1", "M2", "NM2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 8),
+        .init(name: "Milano Cadorna", lines: ["RE7", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 8),
 
         /// RegioExpress RE8
         .init(name: "Tirano", lines: ["RE8", "R12"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
@@ -1356,7 +1356,7 @@ struct InterchangesDB {
         .init(name: "Niguarda (Ospedale)", lines: ["4", "Ospedale", "5", "51", "83", "161", "166", "172"], typeOfInterchange: "hospital", branch: "Main", lineOrder: 5),
         .init(name: "Nizza", lines: ["4", "51", "166"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 6),
         .init(name: "Valassina", lines: ["4"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 7),
-        .init(name: "Maciachini M3", lines: ["4", "M3", "NM3", "4", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 8),
+        .init(name: "Maciachini M3", lines: ["4", "M3", "NM3", "70"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 8),
         .init(name: "Via Farini Viale Stelvio", lines: ["4", "2", "NM3", "70", "82", "90", "91", "92"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 9),
         .init(name: "Via Farini Via Alserio", lines: ["4", "2", "70"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 10),
         .init(name: "Via Farini Via Valtellina", lines: ["4", "2", "70"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 11),
@@ -1907,7 +1907,7 @@ struct InterchangesDB {
     static let interchangesBus: [InterchangeStation] = [
         .init(displayName: "Milano Molino Dorino M1", lines: ["M1", "NM1", "35", "69", "80", "424", "528", "z601", "z617", "z620", "z621", "z649"], typeOfInterchange: "tram.fill.tunnel", linesToShow: ["z601", "z617", "z620", "z621", "z649"]),
         .init(displayName: "Milano Comasina M3", lines: ["M3", "NM3", "35", "41", "52", "83", "89", "165", "705", "729", "z150"], typeOfInterchange: "tram.fill.tunnel", linesToShow: ["z150"]),
-        .init(displayName: "Milano Cadorna FN", lines: ["M1", "NM1", "M2", "NM2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "2", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "train.side.front.car", linesToShow: ["z602", "z603", "z6C3"]),
+        .init(displayName: "Milano Cadorna FN", lines: ["M1", "NM1", "M2", "NM2", "S3", "S4", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "train.side.front.car", linesToShow: ["z602", "z603", "z6C3"]),
         .init(displayName: "Parabiago FS", lines: ["S5", "R21", "R23", "RE5", "z644"], typeOfInterchange: "train.side.front.car", linesToShow: ["z644"]),
         .init(displayName: "Vittuone FS", lines: ["S6", "RV", "z622", "z643"], typeOfInterchange: "train.side.front.car", linesToShow: ["z643"]),
         .init(displayName: "Rho, Corso Europa", lines: ["S5", "S6", "S11", "z601", "z606", "z618"], typeOfInterchange: "train.side.front.car", linesToShow: ["z606", "z618"]),
