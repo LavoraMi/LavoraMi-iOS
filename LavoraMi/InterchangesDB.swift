@@ -1410,7 +1410,7 @@ struct InterchangesDB {
         .init(name: "Ca' Granda M5", lines: ["7", "M5", "5", "31", "86", "172"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 6),
         .init(name: "Viale Testi Via Pianell", lines: ["7", "31"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 7),
         .init(name: "Viale Testi Via San Marcellina", lines: ["7", "31"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 8),
-        .init(name: "Via Pulci Viale Sarca", lines: ["7", "M5", "31", "52", "172", "783"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 9),
+        .init(name: "Via Pulci Viale Sarca", lines: ["7", "M5", "52", "172", "783"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 9),
         .init(name: "Università Bicocca Scienza", lines: ["7", "52", "87"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 10),
         .init(name: "Stazione Greco Pirelli", lines: ["7", "S11", "S7", "S8", "S9", "R4", "R13", "R14", "R38", "RE80", "52", "81", "86", "174"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 11),
         .init(name: "Arcimboldi Ateneo Nuovo", lines: ["7", "87"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 12),
