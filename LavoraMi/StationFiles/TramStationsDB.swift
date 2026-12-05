@@ -3983,6 +3983,7 @@ struct TramStationsDB {
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.47689, longitude: 9.22558), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.47685, longitude: 9.22552), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.47682, longitude: 9.22544), branch: "Main"),
+        .init(name: "V.Le Romagna Via Pascoli", coordinate: .init(latitude: 45.475963, longitude: 9.223300), branch: "Main"),
         .init(name: "P.Za Carlo Erba", coordinate: .init(latitude: 45.47531, longitude: 9.22164), branch: "Main"),
         .init(name: "P.Za Ascoli", coordinate: .init(latitude: 45.47383, longitude: 9.21798), branch: "Main"),
         .init(name: "NO_DRAW", coordinate: .init(latitude: 45.47364, longitude: 9.21756), branch: "Main"),
