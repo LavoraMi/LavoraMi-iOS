@@ -1784,7 +1784,7 @@ struct InterchangesDB {
         .init(name: "Piazzale Zavattari", lines: ["90", "49", "91"], typeOfInterchange: "bus.fill", branch: "Main", lineOrder: 1),
         .init(name: "Viale Murillo Via Ricciarelli", lines: ["90", "91"], typeOfInterchange: "bus.fill", branch: "Main", lineOrder: 2),
         .init(name: "Piazzale Brescia Ospedale San Luca", lines: ["90", "Ospedale", "16", "91"], typeOfInterchange: "hospital", branch: "Main", lineOrder: 3),
-        .init(name: "Piazzale Brescia", lines: ["90", "16", "91"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 4),
+        .init(name: "Piazzale Brescia", lines: ["90", "91"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 4),
         .init(name: "Piazzale Ghirlandaio", lines: ["90", "63", "80", "91"], typeOfInterchange: "bus.fill", branch: "Main", lineOrder: 5),
         .init(name: "Viale Bezzi Via Marostica", lines: ["90", "91"], typeOfInterchange: "bus.fill", branch: "Main", lineOrder: 6),
         .init(name: "Piazzale Tripoli", lines: ["90", "50", "67", "91"], typeOfInterchange: "bus.fill", branch: "Main", lineOrder: 7),
