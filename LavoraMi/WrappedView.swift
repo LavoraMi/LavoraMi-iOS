@@ -16,6 +16,7 @@ struct WrappedView: View {
     @State private var isMuted = false
     @State private var showCloseButton = false
     @State private var progressFractions: [Double]
+    @State private var shareImage: UIImage?
     
     private var lastIndex: Int { stories.count - 1 }
 
@@ -88,15 +89,32 @@ struct WrappedView: View {
             
             VStack {
                 Spacer()
-                Button { dismiss() } label: {
-                    Text("Chiudi")
-                        .font(.headline)
-                        .foregroundStyle(.black)
-                        .padding(.horizontal, 32)
-                        .padding(.vertical, 14)
-                        .background(Color.white, in: Capsule())
+                HStack(spacing: 12) {
+                    Button { dismiss() } label: {
+                        Text("Chiudi")
+                            .font(.headline)
+                            .foregroundStyle(.black)
+                            .padding(.horizontal, 28)
+                            .padding(.vertical, 14)
+                            .background(Color.white, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+
+                    if let shareImage {
+                        ShareLink(
+                            item: Image(uiImage: shareImage),
+                            preview: SharePreview("LavoraMi Wrapped 2026", image: Image(uiImage: shareImage))
+                        ) {
+                            Text("Condividi")
+                                .font(.headline)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 28)
+                                .padding(.vertical, 14)
+                                .background(Color.blue, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .buttonStyle(.plain)
                 .padding(.bottom, 40)
                 .opacity(showCloseButton ? 1 : 0)
                 .allowsHitTesting(showCloseButton)
@@ -113,6 +131,8 @@ struct WrappedView: View {
             withAnimation(.easeIn(duration: 0.6)) { showCloseButton = true }
         }
         .onAppear {
+            shareImage = WrappedStory.shareImage
+            
             #if DEBUG
                 WrappedStory.debugPrintBundleVideos()
             #endif

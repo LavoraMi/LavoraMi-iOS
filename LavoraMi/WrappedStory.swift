@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 struct WrappedStory: Identifiable, Hashable {
     let id: Int
@@ -70,5 +71,15 @@ extension WrappedStory {
     ///This extension define the story video names.
     static let augustStories: [WrappedStory] = (1...8).map {
         WrappedStory(id: $0 - 1, videoResourceName: "WRAP_0\($0)")
+    }
+}
+
+extension WrappedStory {
+    static var shareImage: UIImage? {
+        let url = Bundle.main.url(forResource: "Share_image", withExtension: "png", subdirectory: "Videos") ?? Bundle.main.url(forResource: "Share_image", withExtension: "png")
+
+        guard let url else { return nil }
+        
+        return UIImage(contentsOfFile: url.path)
     }
 }

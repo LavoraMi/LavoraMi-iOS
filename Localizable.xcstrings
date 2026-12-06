@@ -1384,6 +1384,9 @@
         }
       }
     },
+    "Condividi" : {
+
+    },
     "Condividi LavoraMi" : {
       "localizations" : {
         "en" : {
@@ -3650,6 +3653,9 @@
           }
         }
       }
+    },
+    "LavoraMi Wrapped 2026" : {
+
     },
     "Lavori" : {
       "localizations" : {
