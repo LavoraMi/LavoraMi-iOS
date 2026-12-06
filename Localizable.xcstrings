@@ -6752,18 +6752,18 @@
         }
       }
     },
-    "RIGUARDA IL WRAPPED DEL MESE" : {
+    "RIGUARDA IL WRAPPED 2026" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CHECK OUT THIS MONTH’S WRAPPED"
+            "value" : "CHECK OUT THE 2026 WRAPPED"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SOBRE EL WRAPPED DEL MES"
+            "value" : "SOBRE EL WRAPPED 2026"
           }
         }
       }
@@ -7091,18 +7091,18 @@
         }
       }
     },
-    "SCOPRI IL WRAPPED DI QUESTO MESE" : {
+    "SCOPRI IL WRAPPED 2026" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DISCOVER THIS MONTH’S WRAPPED"
+            "value" : "DISCOVER THE 2026 WRAPPED"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DESCUBRE EL WRAPPED DE ESTE MES"
+            "value" : "DESCUBRE EL WRAPPED 2026"
           }
         }
       }

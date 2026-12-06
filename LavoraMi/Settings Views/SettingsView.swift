@@ -53,7 +53,7 @@ struct SettingsView: View{
     @AppStorage("showRecentSearches") var showRecentSearches: Bool = true
     @AppStorage("recentlySearchedLinesData") private var recentlySearchedLinesData: Data = Data()
     @AppStorage("linesSelected") private var linesSelected: [String] = []
-    @AppStorage("hasOpenedWrapped") private var hasOpenedWrapped: Bool = false
+    @AppStorage("hasOpenedWrapped26") private var hasOpenedWrapped26: Bool = false
     
     @Environment(\.dismiss) var dismiss
     @Environment(\.openURL) private var openURLAction
@@ -101,7 +101,7 @@ struct SettingsView: View{
                         }
                         .padding(.vertical, 4)
                     }
-                    if(viewModel.wrappedEnabled && hasOpenedWrapped) {
+                    if(viewModel.wrappedEnabledDebug && hasOpenedWrapped26) {
                         Button(action: {
                             if feedbacksEnabled { HapticManager.shared.trigger() }
                             showWrapped = true
@@ -112,7 +112,7 @@ struct SettingsView: View{
                                     .frame(width: 26, height: 26)
                                     .clipShape(RoundedRectangle(cornerRadius: 5))
 
-                                Text("RIGUARDA IL WRAPPED DEL MESE")
+                                Text("RIGUARDA IL WRAPPED 2026")
                                     .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(.white)
                                     .tracking(0.5)
@@ -327,7 +327,7 @@ struct SettingsView: View{
                     .ignoresSafeArea(.all)
             }
             .fullScreenCover(isPresented: $showWrapped, onDismiss: {
-                hasOpenedWrapped = true
+                hasOpenedWrapped26 = true
             }) {
                 WrappedView()
             }

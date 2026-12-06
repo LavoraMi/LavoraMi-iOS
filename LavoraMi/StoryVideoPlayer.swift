@@ -76,6 +76,7 @@ struct VideoPlayerLayerView: UIViewRepresentable {
         let view = PlayerContainerView()
         view.playerLayer.player = player
         view.playerLayer.videoGravity = .resizeAspect
+        
         return view
     }
 

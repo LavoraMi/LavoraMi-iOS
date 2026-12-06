@@ -20,6 +20,7 @@ class WorkViewModel: ObservableObject {
     @Published var dateStrike: String = ""
     @Published var guaranteed: String = ""
     @Published var wrappedEnabled: Bool = false
+    @Published var wrappedEnabledDebug: Bool = false
     @Published var maintenanceModeEnabled: Bool = false
     @Published var maintenanceModeDebugEnabled: Bool = false
     @Published var maintenanceDeps: String = ""
@@ -166,7 +167,8 @@ class WorkViewModel: ObservableObject {
                     self?.regionalWithInterruptions = result.regionalLinesWithDeviations
                     self?.regionalInterruptionLinks = result.regionalLinesDeviationLinks
                     
-                    self?.wrappedEnabled = (result.enableWrapped == "false")
+                    self?.wrappedEnabled = (result.enableWrapped == "true")
+                    self?.wrappedEnabledDebug = (result.enableWrappedDebug == "true")
                     self?.strikeUpdateLive = result.strikeUpdateLive
                     self?.updateStrikeTodayStatus()
                     self?.lineeSospeseInteramente = result.lineeSospeseInteramente
@@ -277,6 +279,7 @@ struct VariablesData: Codable {
     let enableStrike: String
     let enableStrikeDebug: String
     let enableWrapped: String?
+    let enableWrappedDebug: String?
     let strikeUpdateLive: String
     let date: String
     let companies: String

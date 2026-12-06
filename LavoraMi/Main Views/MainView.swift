@@ -32,7 +32,7 @@ struct MainView: View {
     @AppStorage("linesSelected") private var linesSelected: [String] = []
     @AppStorage("feedbacksEnabled") var feedbacksEnabled: Bool = true
     @AppStorage("hasNotCompletedSetup") private var hasNotCompletedSetup = true
-    @AppStorage("hasOpenedWrapped") private var hasOpenedWrapped: Bool = false
+    @AppStorage("hasOpenedWrapped26") private var hasOpenedWrapped26: Bool = false
     
     @State private var closedStrike: Bool = false
     @State private var selectedFilter: FilterBy = .all
@@ -186,7 +186,7 @@ struct MainView: View {
                     }
                 }
             }
-            if viewModel.wrappedEnabled && !hasOpenedWrapped {
+            if viewModel.wrappedEnabledDebug && !hasOpenedWrapped26 {
                 Button(action: {
                     if feedbacksEnabled { HapticManager.shared.trigger() }
                     showWrapped = true
@@ -197,7 +197,7 @@ struct MainView: View {
                             .frame(width: 26, height: 26)
                             .clipShape(RoundedRectangle(cornerRadius: 5))
 
-                        Text("SCOPRI IL WRAPPED DI QUESTO MESE")
+                        Text("SCOPRI IL WRAPPED 2026")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(.white)
                             .tracking(0.5)
@@ -760,7 +760,7 @@ struct MainView: View {
                 }
             }
             .fullScreenCover(isPresented: $showWrapped, onDismiss: {
-                hasOpenedWrapped = true
+                hasOpenedWrapped26 = true
                 showWrappedOpenedInfo = true
             }) {
                 WrappedView()
