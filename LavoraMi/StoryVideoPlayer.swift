@@ -15,13 +15,27 @@ final class StoryVideoPlayer: ObservableObject {
     
     let player: AVPlayer
     var onFinished: (() -> Void)?
+    var loops = false
+    
     private var timeObserverToken: Any?
     private var hasReportedFinish = false
+    private var cancellables = Set<AnyCancellable>()
 
     init(url: URL) {
         let item = AVPlayerItem(url: url)
         player = AVPlayer(playerItem: item)
         player.actionAtItemEnd = .pause
+        
+        ///Loops the final Wrap story
+        NotificationCenter.default
+            .publisher(for: .AVPlayerItemDidPlayToEndTime, object: item)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                guard let self, self.loops else { return }
+                self.player.seek(to: .zero)
+                self.player.play()
+            }
+            .store(in: &cancellables)
     }
 
     func playFromStart() {
@@ -48,7 +62,7 @@ final class StoryVideoPlayer: ObservableObject {
             let current = time.seconds
             self.progress = min(max(current / duration, 0), 1)
 
-            if current >= duration - 0.05, !self.hasReportedFinish {
+            if !self.loops, current >= duration - 0.05, !self.hasReportedFinish {
                 self.hasReportedFinish = true
                 self.onFinished?()
             }

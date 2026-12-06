@@ -13,7 +13,11 @@ struct WrappedView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var currentIndex = 0
+    @State private var isMuted = false
+    @State private var showCloseButton = false
     @State private var progressFractions: [Double]
+    
+    private var lastIndex: Int { stories.count - 1 }
 
     init(stories: [WrappedStory] = WrappedStory.augustStories) {
         self.stories = stories
@@ -29,6 +33,8 @@ struct WrappedView: View {
                     StoryPageView(
                         story: story,
                         isActive: currentIndex == story.id,
+                        isMuted: isMuted,
+                        loops: story.id == lastIndex,
                         onProgress: handleProgress,
                         onFinished: handleFinished
                     )
@@ -58,8 +64,54 @@ struct WrappedView: View {
                 }
             }
             .ignoresSafeArea()
+            
+            HStack {
+                Button {
+                    isMuted.toggle()
+                } label: {
+                    Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                        .font(.system(size: 15, weight: .semibold))
+                        .frame(width: 32, height: 32)
+                }
+
+                Spacer()
+
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 15, weight: .semibold))
+                        .frame(width: 32, height: 32)
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            
+            VStack {
+                Spacer()
+                Button { dismiss() } label: {
+                    Text("Chiudi")
+                        .font(.headline)
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 32)
+                        .padding(.vertical, 14)
+                        .background(Color.white, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.bottom, 40)
+                .opacity(showCloseButton ? 1 : 0)
+                .allowsHitTesting(showCloseButton)
+            }
         }
         .statusBarHidden()
+        .task(id: currentIndex) {
+            showCloseButton = false
+            
+            guard currentIndex == lastIndex else { return }
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            
+            withAnimation(.easeIn(duration: 0.6)) { showCloseButton = true }
+        }
         .onAppear {
             #if DEBUG
                 WrappedStory.debugPrintBundleVideos()

@@ -6,19 +6,24 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct StoryPageView: View {
     let story: WrappedStory
     let isActive: Bool
+    let isMuted: Bool
+    let loops: Bool
     let onProgress: (Int, Double) -> Void
     let onFinished: (Int) -> Void
 
     @StateObject private var playerController: StoryVideoPlayer
     @State private var missingAsset = false
 
-    init(story: WrappedStory, isActive: Bool, onProgress: @escaping (Int, Double) -> Void, onFinished: @escaping (Int) -> Void) {
+    init(story: WrappedStory, isActive: Bool, isMuted: Bool, loops: Bool, onProgress: @escaping (Int, Double) -> Void, onFinished: @escaping (Int) -> Void) {
         self.story = story
         self.isActive = isActive
+        self.isMuted = isMuted
+        self.loops = loops
         self.onProgress = onProgress
         self.onFinished = onFinished
 
@@ -34,8 +39,15 @@ struct StoryPageView: View {
         .ignoresSafeArea()
         .onAppear {
             missingAsset = story.videoURL == nil
+            
+            playerController.loops = loops
+            playerController.player.isMuted = isMuted
             playerController.onFinished = { [story] in onFinished(story.id) }
+            
             if isActive { playerController.playFromStart() }
+        }
+        .onChange(of: isMuted) {_, muted in
+            playerController.player.isMuted = muted
         }
         .onChange(of: isActive) { _, active in
             if active {playerController.playFromStart()}
