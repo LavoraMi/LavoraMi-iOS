@@ -1385,7 +1385,20 @@
       }
     },
     "Condividi" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        }
+      }
     },
     "Condividi LavoraMi" : {
       "localizations" : {
@@ -3655,7 +3668,20 @@
       }
     },
     "LavoraMi Wrapped 2026" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LavoraMi Wrapped 2026"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LavoraMi Wrapped 2026"
+          }
+        }
+      }
     },
     "Lavori" : {
       "localizations" : {
