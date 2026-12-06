@@ -166,7 +166,7 @@ class WorkViewModel: ObservableObject {
                     self?.regionalWithInterruptions = result.regionalLinesWithDeviations
                     self?.regionalInterruptionLinks = result.regionalLinesDeviationLinks
                     
-                    self?.wrappedEnabled = (result.enableWrapped == "true")
+                    self?.wrappedEnabled = (result.enableWrapped == "false")
                     self?.strikeUpdateLive = result.strikeUpdateLive
                     self?.updateStrikeTodayStatus()
                     self?.lineeSospeseInteramente = result.lineeSospeseInteramente
