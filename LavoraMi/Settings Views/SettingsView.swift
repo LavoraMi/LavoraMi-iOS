@@ -101,7 +101,7 @@ struct SettingsView: View{
                         }
                         .padding(.vertical, 4)
                     }
-                    if(viewModel.wrappedEnabledDebug && hasOpenedWrapped26) {
+                    if(viewModel.wrappedEnabled && hasOpenedWrapped26) {
                         Button(action: {
                             if feedbacksEnabled { HapticManager.shared.trigger() }
                             showWrapped = true
