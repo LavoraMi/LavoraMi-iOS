@@ -125,9 +125,11 @@ struct SettingsView: View{
                         }
                         .buttonStyle(.plain)
                         .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .clipShape(
+                            UnevenRoundedRectangle(bottomLeadingRadius: 14, bottomTrailingRadius: 14)
+                        )
                         .overlay(
-                            RoundedRectangle(cornerRadius: 14)
+                            UnevenRoundedRectangle(bottomLeadingRadius: 14, bottomTrailingRadius: 14)
                                 .stroke(Color.red, lineWidth: 1)
                         )
                         .shadow(color: .black.opacity(0.15), radius: 4, x: 0, y: 2)
