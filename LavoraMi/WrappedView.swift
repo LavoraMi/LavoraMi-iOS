@@ -190,7 +190,8 @@ struct WrappedView: View {
             dismiss()
             return
         }
-        withAnimation { currentIndex = index }
+        
+        currentIndex = index
     }
 }
 
