@@ -88,7 +88,7 @@ struct AdvancedOptionsView: View {
             }
             Section(footer: Text("Richiedi \(getBiometricTypeByEnum()) per bloccare e sbloccare la sezione del tuo Account. Per modificare questa opzione dovrai autenticarti con \(getBiometricTypeByEnum()).")){
                 Toggle(isOn: $requireFaceID){
-                    Label("Richiedi \(getBiometricTypeByEnum())", systemImage: (getBiometricTypeByEnum() == "Codice") ? "lock.fill" : getBiometricTypeByEnum().lowercased())
+                    Label("Richiedi \(getBiometricTypeByEnum())", systemImage: (getBiometricTypeByEnum() == String(localized: .biometricCode)) ? "lock.fill" : getBiometricTypeByEnum().lowercased())
                 }
                 .onChange(of: requireFaceID) { oldValue, newValue in
                     if(newValue == false){
@@ -161,7 +161,7 @@ struct AdvancedOptionsView: View {
             case .faceID:
                 return "FaceID"
             default:
-                return "Codice"
+                return String(localized: .biometricCode)
         }
     }
     
