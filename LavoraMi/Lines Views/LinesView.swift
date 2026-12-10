@@ -194,7 +194,7 @@ struct LinesView: View {
             LineInfo(name: "S9", branches: "Saronno - Albairate Vermezzo", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS9, accessibilityStatus: String(localized: .lineaNonAccessibile)),
             LineInfo(name: "S11", branches: "Rho - Como S. Giovanni", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS11, accessibilityStatus: String(localized: .lineaParzialmenteAccessibile)),
             LineInfo(name: "S12", branches: "Melegnano - Cormano Cusano Milanino", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS12, accessibilityStatus: String(localized: .lineaAccessibile)),
-            LineInfo(name: "S13", branches: "Garbagnate Milanese - Pavia", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS13, accessibilityStatus: String(localized: .lineaAccessibile)),
+            LineInfo(name: "S13", branches: "Milano Bovisa - Pavia", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS13, accessibilityStatus: String(localized: .lineaAccessibile)),
             LineInfo(name: "S19", branches: "Albairate Vermezzo - Milano Rogoredo", type: String(localized: .suburbano), waitMinutes: "30 min", stations: SuburbanStationsDB.stationsS19, accessibilityStatus: String(localized: .lineaParzialmenteAccessibile)),
             LineInfo(name: "S31", branches: "Brescia - Iseo", type: String(localized: .suburbano), waitMinutes: "1 \(String(localized: .ora))", stations: SuburbanStationsDB.stationsS31, accessibilityStatus: String(localized: .lineaParzialmenteAccessibile))
         ]
