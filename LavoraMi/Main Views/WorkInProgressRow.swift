@@ -35,7 +35,7 @@ struct WorkInProgressRow: View {
     @AppStorage("showTranslateButton") var showTranslateButton: Bool = false
     
     private let italianLoc = Date.FormatStyle(date: .abbreviated, time: .omitted).locale(Locale(identifier: "it_IT"))
-    private let italianLocTime = Date.FormatStyle(date: .abbreviated, time: .shortened).locale(Locale(identifier: "it_IT"))
+    private let italianLocTime = Date.FormatStyle().day().month(.abbreviated).hour().minute().locale(Locale(identifier: "it_IT"))
     private func formatWorkDate(_ date: Date) -> String {
         date.hasTime ? date.formatted(italianLocTime) : date.formatted(italianLoc)
     }
