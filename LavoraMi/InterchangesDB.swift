@@ -751,7 +751,7 @@ struct InterchangesDB {
         /// Regionale R11
         .init(name: "Colico", lines: ["R11", "R13", "RE8"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
         .init(name: "Dubino", lines: ["R11"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
-        .init(name: "Verceia", lines: ["R11", typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
+        .init(name: "Verceia", lines: ["R11"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
         .init(name: "Novate Mezzola", lines: ["R11"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 3),
         .init(name: "Samolaco", lines: ["R11"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 4),
         .init(name: "San Cassiano Valchiavenna", lines: ["R11"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 5),
