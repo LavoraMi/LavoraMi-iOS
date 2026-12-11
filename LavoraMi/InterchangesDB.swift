@@ -991,7 +991,7 @@ struct InterchangesDB {
         .init(name: "San Martino Cava", lines: ["R33", "R34"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
         .init(name: "Bressana Bottarone", lines: ["R33", "R34"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
         .init(name: "Piazzale Lungavilla", lines: ["R33", "RE13"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 3),
-        .init(name: "Voghera", lines: ["R33", "R34", "R41", "RE13", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 4),
+        .init(name: "Voghera", lines: ["R33", "R41", "RE13", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 4),
 
         /// Regionale R34
         .init(name: "Milano Porta Garibaldi", lines: ["R34", "S1", "S2", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "AV", "R6", "R13", "R14", "R21", "R23", "RE2", "RE5", "MXP1", "M2", "NM2", "M5", "10", "33", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 0),
@@ -1086,7 +1086,7 @@ struct InterchangesDB {
         .init(name: "Mantova", lines: ["R40", "RE11", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 10),
 
         /// Regionale R41
-        .init(name: "Voghera", lines: ["R41", "R33", "R34", "RE13", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
+        .init(name: "Voghera", lines: ["R41", "R33", "RE13", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
         .init(name: "Casteggio", lines: ["R41"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
         .init(name: "San Giuletta", lines: ["R41"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
         .init(name: "Broni", lines: ["R41", "R34"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 3),
@@ -1222,7 +1222,7 @@ struct InterchangesDB {
 
         /// RegioExpress RE13
         .init(name: "Tortona", lines: ["RE13", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 0),
-        .init(name: "Voghera", lines: ["RE13", "R33", "R34", "R41", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
+        .init(name: "Voghera", lines: ["RE13", "R33", "R41", "REG", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 1),
         .init(name: "Pizzale Lungavilla", lines: ["RE13", "R33"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 2),
         .init(name: "Pavia", lines: ["RE13", "S13", "R33", "R34", "R35", "R36", "R37", "RV"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 3),
         .init(name: "Milano Rogoredo", lines: ["RE13", "S1", "S2", "S9", "S12", "S13", "S19", "R31", "R34", "R38", "RE8", "RE11", "M3", "NM3", "77", "88", "95", "140"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 4),
