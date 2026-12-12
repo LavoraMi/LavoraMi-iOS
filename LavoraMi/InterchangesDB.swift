@@ -458,7 +458,7 @@ struct InterchangesDB {
         .init(name: "Saronno", lines: ["MXP1", "S1", "S3", "S9", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 7),
         .init(name: "Milano Bovisa", lines: ["MXP1", "S1", "S2", "S3", "S4", "S12", "S13", "R16", "R17", "R22", "R27", "RE1", "RE7", "MXP2", "82", "92"], typeOfInterchange: "lightrail", branch: "Main", lineOrder: 8),
         .init(name: "Milano Porta Garibaldi", lines: ["MXP1", "S1", "S2", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "AV", "R6", "R13", "R14", "R21", "R23", "R34", "RE2", "RE5", "M2", "NM2", "M5", "10", "33", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 9),
-        .init(name: "Milano Centrale", lines: ["MXP1", "AV", "RE2", "RE4", "RE6", "RE8", "RE11", "RE13", "RE80", "M3", "NM3", "M2", "NM2", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 10),
+        .init(name: "Milano Centrale", lines: ["MXP1", "AV", "RE2", "RE4", "RE6", "RE8", "RE11", "RE13", "RE80", "M2", "NM2", "M3", "NM3", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 10),
 
         /// Malpensa Express 2
         .init(name: "Malpensa Aeroporto Terminal 2", lines: ["MXP2", String(localized: .aeroporto), "S50", "MXP1"], typeOfInterchange: "airplane.departure", branch: "Main", lineOrder: 0),
@@ -1119,7 +1119,7 @@ struct InterchangesDB {
         .init(name: "Milano Cadorna", lines: ["RE1", "S3", "S4", "R16", "R17", "R22", "R27", "RE7", "MXP2", "M1", "NM1", "M2", "NM2", "1", "50", "96", "97", "z602", "z603", "z6C3", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Main", lineOrder: 14),
 
         /// RegioExpress RE2
-        .init(name: "Milano Centrale", lines: ["RE2", "AV", "RE4", "RE6", "RE8", "RE11", "RE13", "RE80", "MXP1", "M3", "NM3", "M2", "NM2", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Milano Centrale", lineOrder: 0),
+        .init(name: "Milano Centrale", lines: ["RE2", "AV", "RE4", "RE6", "RE8", "RE11", "RE13", "RE80", "MXP1", "M2", "NM2", "M3", "NM3", "5", "9", "10", "42", "60", "81", "87", "90", "91", "92", "728", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Milano Centrale", lineOrder: 0),
 
         .init(name: "Milano Porta Garibaldi", lines: ["RE2", "S1", "S2", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "AV", "R6", "R13", "R14", "R21", "R23", "R34", "RE5", "MXP1", "M2", "NM2", "M5", "10", "33", "N25", "N26"], typeOfInterchange: "tram.fill.tunnel", branch: "Milano Porta Garibaldi", lineOrder: 0),
         .init(name: "Milano Villapizzone", lines: ["RE2", "S5", "S6", "S11", "R6"], typeOfInterchange: "lightrail", branch: "Milano Porta Garibaldi", lineOrder: 1),
@@ -1605,7 +1605,7 @@ struct InterchangesDB {
         .init(name: "Castelbarco", lines: ["15", "59", "71", "79"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 26),
         .init(name: "Porta Lodovica", lines: ["15", "9", "NM4", "59", "71", "79", "N25", "N26"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 27),
         .init(name: "Corso Italia Via Lusardi", lines: ["15", "N15"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 28),
-        .init(name: "S. Sofia M4", lines: ["15", "M4", "N15"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 29),
+        .init(name: "S. Sofia M4", lines: ["15", "M4", "NM4", "96", "97", "N15"], typeOfInterchange: "tram.fill", branch: "Main", lineOrder: 29),
         .init(name: "Corso Italia (Missori M3)", lines: ["15", "M3", "NM3", "12", "16", "19", "24", "N15", "N24"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 30),
         .init(name: "Duomo M1 M3", lines: ["15", "M1", "NM1", "M3", "NM3", "2", "3", "12", "14", "16", "19", "60", "61", "N15", "N24", "N27"], typeOfInterchange: "building.columns.fill", branch: "Main", lineOrder: 31),
 
