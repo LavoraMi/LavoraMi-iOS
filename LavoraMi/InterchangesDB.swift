@@ -1933,7 +1933,7 @@ struct InterchangesDB {
         .init(displayName: "San Donato M3", lines: ["M3", "NM3", "45", "77", "121", "130", "132", "901", "902", "903", "z410", "z411", "z412", "z413", "z415", "z420"], typeOfInterchange: "tram.fill.tunnel", linesToShow: ["z410", "z412", "z413", "z415", "z420"]),
         .init(displayName: "Melegnano FS", lines: ["S1", "S12", "REG", "z431"], typeOfInterchange: "train.side.front.car", linesToShow: ["z431"]),
         .init(displayName: "San Zenone Al Lambro FS", lines: ["S1", "z415", "z418", "z420"], typeOfInterchange: "train.side.front.car", linesToShow: ["z418"]),
-        .init(displayName: "Monza FS", lines: ["S7", "S8", "S9", "S10", "S11", "R7", "R13", "R14", "RE8", "RE80", "z203", "z205", "z219", "z221", "z222", "z228", "z314", "z321"], typeOfInterchange: "train.side.front.car", linesToShow: ["z203", "z205", "z219", "z221", "z222", "z228", "z321"]),
+        .init(displayName: "Monza FS", lines: ["S7", "S8", "S9", "S10", "S11", "R13", "R14", "RE8", "RE80", "z203", "z205", "z219", "z221", "z222", "z228", "z314", "z321"], typeOfInterchange: "train.side.front.car", linesToShow: ["z203", "z205", "z219", "z221", "z222", "z228", "z321"]),
         .init(displayName: "Cesano Maderno FN", lines: ["S2", "S4", "S9", "R16", "z115", "z116", "z117", "z150", "z163", "z209", "z250", "z251"], typeOfInterchange: "train.side.front.car", linesToShow: ["z116", "z163", "z209", "z250", "z251"]),
         .init(displayName: "Sesto San Giovanni FS M1", lines: ["M1", "NM1", "S7", "S8", "S9", "S10", "S11","R13", "R14", "RE8", "700", "702", "712", "727", "729", "z221", "z222", "z225", "z227", "z301"], typeOfInterchange: "train.side.front.car", linesToShow: ["z225", "z227", "z301"]),
         .init(displayName: "Seregno FS", lines: ["S9", "S10", "S11", "R15", "RE80", "z115", "z116", "z166", "z228", "z231", "z232", "z233", "z242"], typeOfInterchange: "train.side.front.car", linesToShow: ["z166", "z231", "z232", "z233", "z242"]),
@@ -1942,7 +1942,7 @@ struct InterchangesDB {
         .init(displayName: "Cologno Nord M2", lines: ["M2", "701", "702", "707", "z203", "z304", "z305", "z307", "z322", "z323"], typeOfInterchange: "tram.fill.tunnel", linesToShow: ["z304", "z305", "z307", "z322", "z323"]),
         .init(displayName: "Cassano D'Adda FS", lines: ["S5", "S6", "R4", "z309", "z405", "z407"], typeOfInterchange: "train.side.front.car", linesToShow: ["z309"]),
         .init(displayName: "Saronno FN", lines: ["S1", "S3", "S9", "R17", "R22", "R27", "RE1", "RE7", "MXP1", "MXP2", "z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"], typeOfInterchange: "train.side.front.car", linesToShow: ["z110", "z111", "z112", "z113", "z114", "z115", "z117", "z119", "z160", "z161"]),
-        .init(displayName: "Arcore FS", lines: ["S8", "R13", "R14", "RE8", "z208", "z317", "z319"], typeOfInterchange: "train.side.front.car", linesToShow: ["z317", "z319"]),
+        .init(displayName: "Arcore FS", lines: ["S8", "R13", "R14", "z208", "z317", "z319"], typeOfInterchange: "train.side.front.car", linesToShow: ["z317", "z319"]),
         .init(displayName: "Bollate Centro FN", lines: ["S1", "S3", "S13", "z121", "z130"], typeOfInterchange: "train.side.front.car", linesToShow: ["z121", "z130"]),
         .init(displayName: "Carnate Usmate FS", lines: ["S8", "R13", "R14", "R15", "RE8", "z318", "z319"], typeOfInterchange: "train.side.front.car", linesToShow: ["z318"])
     ]
